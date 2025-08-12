@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Rabbit Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2); /* Light gradient background */
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc); /* Purple to Blue gradient */
+            color: #fff;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        nav {
+            margin: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #6a11cb; /* Purple */
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #2575fc; /* Blue */
+            transform: translateY(-3px);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #6a11cb; /* Purple */
+            text-align: center;
+        }
+
+        .form-container input,
+        .form-container select,
+        .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-container input:focus,
+        .form-container select:focus,
+        .form-container textarea:focus {
+            border-color: #6a11cb; /* Purple */
+            outline: none;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc); /* Purple to Blue gradient */
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-container button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        /* Worker Cards */
+        .worker-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .worker-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 220px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .worker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .worker-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 3px solid #6a11cb; /* Purple border */
+        }
+
+        .worker-card h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: #6a11cb; /* Purple */
+        }
+
+        .worker-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .rating {
+            color: #ffcc00; /* Yellow */
+            font-weight: bold;
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        .profile-container h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #6a11cb; /* Purple */
+            text-align: center;
+        }
+
+        .profile-container p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #6a11cb; /* Purple border */
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Task Rabbit Clone</h1>
+    </header>
+
+    <nav class="hidden">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('profile')">Profile</a>
+        <a href="#" onclick="showPage('becomeTasker')">Become a Tasker</a>
+        <a href="#" id="logoutLink" class="hidden" onclick="logout()">Logout</a>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page hidden">
+            <h2>Welcome to Task Rabbit Clone</h2>
+            <p>Find help for your everyday tasks.</p>
+            <div class="worker-container" id="workerList">
+                <!-- Pre-added workers -->
+                <div class="worker-card">
+                    <img src="https://i.postimg.cc/njMmJQHC/john-smith.jpg" alt="John Smith">
+                    <h3>John Smith</h3>
+                    <p>Plumber</p>
+                    <p class="rating">⭐ 4.8</p>
+                </div>
+                <div class="worker-card">
+                    <img src="https://i.postimg.cc/qN0C7FJf/john-doe.jpg" alt="John Doe">
+                    <h3>John Doe</h3>
+                    <p>Electrician</p>
+                    <p class="rating">⭐ 4.7</p>
+                </div>
+                <div class="worker-card">
+                    <img src="https://i.postimg.cc/LJTggV5J/mike-johnson.jpg" alt="Mike Johnson">
+                    <h3>Mike Johnson</h3>
+                    <p>Carpenter</p>
+                    <p class="rating">⭐ 4.9</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page hidden">
+            <div class="profile-container">
+                <h2>Your Profile</h2>
+                <img src="" alt="Profile Picture" class="profile-picture" id="profilePicture">
+                <p><strong>Username:</strong> <span id="profileUsername"></span></p>
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <h3>Your Tasks</h3>
+                <div class="worker-container" id="profileTaskList">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Become a Tasker Page -->
+        <div id="becomeTasker" class="page hidden">
+            <div class="form-container">
+                <h2>Become a Tasker</h2>
+                <input type="text" placeholder="Name" id="taskerName">
+                <input type="email" placeholder="Email" id="taskerEmail">
+                <select id="taskerCategory">
+                    <option value="Plumber">Plumber</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Carpenter">Carpenter</option>
+                    <option value="Painter">Painter</option>
+                    <option value="Cleaner">Cleaner</option>
+                    <option value="Gardener">Gardener</option>
+                    <option value="Mechanic">Mechanic</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Tutor">Tutor</option>
+                    <option value="IT Support">IT Support</option>
+                </select>
+                <input type="file" id="taskerImage" accept="image/*">
+                <button onclick="addTasker()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signup" class="page">
+            <div class="form-container">
+                <h2>Sign Up</h2>
+                <input type="text" placeholder="Username" id="signupUsername">
+                <input type="email" placeholder="Email" id="signupEmail">
+                <input type="password" placeholder="Password" id="signupPassword">
+                <input type="file" id="signupProfilePicture" accept="image/*">
+                <button onclick="signup()">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page hidden">
+            <div class="form-container">
+                <h2>Login</h2>
+                <input type="text" placeholder="Username" id="loginUsername">
+                <input type="password" placeholder="Password" id="loginPassword">
+                <button onclick="login()">Login</button>
+                <p>Don't have an account? <a href="#" onclick="showPage('signup')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data (simulated database)
+        let users = [];
+        let loggedInUser = null;
+        let tasks = [];
+
+        // Function to show a specific page and hide others
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    page.classList.remove('hidden');
+                } else {
+                    page.classList.add('hidden');
+                }
+            });
+
+            // Show navigation and logout link if user is logged in
+            if (loggedInUser) {
+                document.querySelector('nav').classList.remove('hidden');
+                document.getElementById('logoutLink').classList.remove('hidden');
+            } else {
+                document.querySelector('nav').classList.add('hidden');
+                document.getElementById('logoutLink').classList.add('hidden');
+            }
+
+            // Refresh profile information when "Profile" page is shown
+            if (pageId === 'profile') {
+                refreshProfile();
+            }
+        }
+
+        // Function to handle user signup
+        function signup() {
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const profilePictureFile = document.getElementById('signupProfilePicture').files[0];
+
+            if (username && email && password && profilePictureFile) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const profilePicture = e.target.result;
+                    users.push({ username, email, password, profilePicture });
+                    alert('Signup successful! Please login.');
+                    showPage('login');
+                };
+                reader.readAsDataURL(profilePictureFile);
+            } else {
+                alert('Please fill in all fields and upload a profile picture.');
+            }
+        }
+
+        // Function to handle user login
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                loggedInUser = user;
+                alert('Login successful!');
+                showPage('home');
+            } else {
+                alert('Invalid username or password.');
+            }
+        }
+
+        // Function to handle logout
+        function logout() {
+            loggedInUser = null;
+            alert('Logged out successfully.');
+            showPage('login');
+        }
+
+        // Function to add a new tasker
+        function addTasker() {
+            const name = document.getElementById('taskerName').value;
+            const email = document.getElementById('taskerEmail').value;
+            const category = document.getElementById('taskerCategory').value;
+            const imageFile = document.getElementById('taskerImage').files[0];
+
+            if (name && email && category && imageFile) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const task = {
+                        title: name,
+                        description: category,
+                        image: e.target.result,
+                        createdBy: loggedInUser.username
+                    };
+                    tasks.push(task);
+
+                    const workerCard = `
+                        <div class="worker-card">
+                            <img src="${e.target.result}" alt="${name}">
+                            <h3>${name}</h3>
+                            <p>${category}</p>
+                            <p class="rating">⭐ 5.0</p>
+                        </div>
+                    `;
+                    document.getElementById('workerList').insertAdjacentHTML('beforeend', workerCard);
+                    alert('Tasker added successfully!');
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                alert('Please fill in all fields and upload an image.');
+            }
+        }
+
+        // Function to refresh profile information
+        function refreshProfile() {
+            if (loggedInUser) {
+                document.getElementById('profileUsername').textContent = loggedInUser.username;
+                document.getElementById('profileEmail').textContent = loggedInUser.email || 'Not provided';
+                document.getElementById('profilePicture').src = loggedInUser.profilePicture;
+
+                // Display tasks created by the user
+                const profileTaskList = document.getElementById('profileTaskList');
+                profileTaskList.innerHTML = ''; // Clear the list
+
+                tasks.forEach(task => {
+                    if (task.createdBy === loggedInUser.username) {
+                        const taskCard = `
+                            <div class="worker-card">
+                                <img src="${task.image}" alt="${task.title}">
+                                <h3>${task.title}</h3>
+                                <p>${task.description}</p>
+                            </div>
+                        `;
+                        profileTaskList.insertAdjacentHTML('beforeend', taskCard);
+                    }
+                });
+            }
+        }
+
+        // Show the login page by default
+        showPage('login');
+    </script>
+
+</body>
+</html>
